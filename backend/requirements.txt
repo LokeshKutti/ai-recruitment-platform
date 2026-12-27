@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-multipart
+pypdf
+httpx
+anthropic
+pytest
+reportlab
