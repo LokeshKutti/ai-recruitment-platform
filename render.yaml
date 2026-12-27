@@ -1,0 +1,29 @@
+databases:
+  - name: talentdesk-db
+    plan: free
+
+services:
+  - type: web
+    name: talentdesk
+    runtime: python
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: DATABASE_URL
+        fromDatabase:
+          name: talentdesk-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: HR_USERNAME
+        value: hr
+      - key: HR_PASSWORD
+        sync: false   # you type this in Render
+      - key: GEMINI_API_KEY
+        sync: false

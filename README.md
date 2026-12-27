@@ -63,6 +63,13 @@ python -m pytest
 
 The test runs the whole hiring flow with a temporary database and no AI key.
 
+## Deployment (Render)
+
+The React app is built and served by FastAPI, so there is one service and one address.
+`render.yaml` creates that service and a PostgreSQL database. In Render choose **New > Blueprint**, pick this
+repository, and enter `HR_PASSWORD` and `GEMINI_API_KEY`. The server refuses to start on Render with the
+demo password.
+
 ## Folder structure
 
 ```

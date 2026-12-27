@@ -24,6 +24,10 @@ def get(name, default=""):
 
 
 DATABASE_URL = get("DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/recruitment")
+# Hosting services give "postgresql://..."; tell SQLAlchemy to use the psycopg driver.
+for prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(prefix):]
 HR_USERNAME = get("HR_USERNAME", "hr")
 HR_PASSWORD = get("HR_PASSWORD", "hr-demo-123")
 SECRET_KEY = get("SECRET_KEY", "local-development-only")
@@ -35,3 +39,10 @@ GEMINI_MODEL = get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_FALLBACK_MODEL = get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")  # used when busy
 ANTHROPIC_API_KEY = get("ANTHROPIC_API_KEY")
 CLAUDE_MODEL = get("CLAUDE_MODEL", "claude-opus-5-6")
+
+
+def check_production_secrets():
+    """A public server must not run with the passwords written in this repository."""
+    if get("RENDER") and (HR_PASSWORD == "hr-demo-123" or SECRET_KEY in
+                          ("local-development-only", "change-this-to-any-long-random-text")):
+        raise RuntimeError("Set your own HR_PASSWORD and SECRET_KEY before deploying")
